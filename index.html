@@ -433,13 +433,13 @@
               <div class="input-group">
                 <label class="input-label" for="solutionFocus">2. Solution Focus</label>
                 <select class="input-field" id="solutionFocus" aria-describedby="solutionHint">
-                  <option value="">Select a solution</option>
-                  <option value="remote">Remote Interpreting</option>
-                  <option value="ipi">IPI (In-Person Interpreting)</option>
-                  <option value="ai">AI Translation</option>
-                  <option value="msp">IPI MSP Management Platform</option>
+                  <option value="">Select a staffing solution</option>
+                  <option value="travel">Travel Nursing</option>
+                  <option value="perDiem">Per Diem &amp; Local Nursing</option>
+                  <option value="allied">Allied Health Staffing</option>
+                  <option value="msp">Workforce Staffing Management (MSP)</option>
                 </select>
-                <span class="input-hint" id="solutionHint">Used to tailor outcomes and language in drafts.</span>
+                <span class="input-hint" id="solutionHint">Used to tailor staffing outcomes and language in drafts.</span>
               </div>
 
               <div class="input-group">
@@ -1216,7 +1216,7 @@
           label: 'patient access',
           pattern: /\b(access|appointment|wait|language barrier|barrier|patient reach)\b/i,
           subject: 'Patient access',
-          statement: (n) => `Access barriers for patients who need language support are drawing more attention, and ${n.service} is part of the answer.`,
+          statement: (n) => `Timely, appropriate staffing is essential to patient access, and ${n.service} can help address coverage gaps.`,
           outcome: 'We can explore where the patient journey has friction and what access measures reflect it.',
           proof: 'Compare access data and patient feedback across the populations you serve.'
         },
@@ -1225,7 +1225,7 @@
           label: 'health equity',
           pattern: /\b(equity|equitable|disparit\w*|social determinant|sdoh|community trust|cultur\w*)\b/i,
           subject: 'Health equity',
-          statement: (n) => `Health equity goals depend on patients getting the same quality of communication, and ${n.service} plays a direct role.`,
+          statement: (n) => `Health equity goals depend on reliable access to care, and ${n.service} can help address staffing gaps across communities.`,
           outcome: 'We can focus on measurable differences in access and outcomes across populations.',
           proof: 'Consider stratified measures, data quality, and community input when assessing progress.'
         },
@@ -1261,97 +1261,97 @@
 
       const solutionNouns = {
         none: {
-          service: 'language services',
-          vendors: 'language-services vendors',
+          service: 'nursing and allied staffing',
+          vendors: 'healthcare staffing partners',
           review: [],
           vm: ''
         },
-        remote: {
-          service: 'remote interpreting',
-          vendors: 'remote interpreting vendors and coverage',
-          mix: 'language and after-hours coverage',
+        travel: {
+          service: 'travel nursing staffing',
+          vendors: 'travel nursing staffing partners',
+          mix: 'travel nursing coverage and specialty needs',
           review: [
-            'A quick look at current demand, response times, and coverage gaps would show where on-demand video and phone support could help.',
-            'Comparing language demand by hour and site against current response times is a practical way to size the opportunity.'
+            'A review of open nursing shifts, time to fill, and contract duration can show where travel nurses may help stabilize coverage.',
+            'Comparing vacancy patterns and current agency use across units is a practical way to target travel nursing support.'
           ]
         },
-        ipi: {
-          service: 'in-person interpreting',
-          vendors: 'in-person interpreting vendors',
-          mix: 'high-stakes encounters',
+        perDiem: {
+          service: 'per diem and local nursing staffing',
+          vendors: 'per diem and local nursing partners',
+          mix: 'per diem coverage and local nurse availability',
           review: [
-            'Identifying the appointment types where in-person interpreting matters most, such as complex consent, behavioral health, or end-of-life conversations, is a practical first step.',
-            'Looking at which encounters need an interpreter on site, and how reliably those requests are filled today, would show where to focus.'
+            'Reviewing shift-level demand, call-outs, and time to fill can identify where per diem nurses could support near-term coverage.',
+            'Comparing recurring schedule gaps with local nurse availability can help balance flexibility, continuity, and cost.'
           ]
         },
-        ai: {
-          service: 'translation of patient materials',
-          vendors: 'translation vendors and review workflows',
-          mix: 'translation volume',
+        allied: {
+          service: 'allied health staffing',
+          vendors: 'allied health staffing partners',
+          mix: 'allied health coverage across key specialties',
           review: [
-            'A sensible start is a defined set of low-risk written materials, with human review where clinical accuracy matters, comparing turnaround time and quality.',
-            'Sampling current translation requests by type and turnaround would show where AI-assisted drafts with human review could fit.'
+            'Reviewing vacancies and time to fill by allied specialty can pinpoint where targeted staffing support may protect access and throughput.',
+            'Comparing demand across therapy, imaging, laboratory, and respiratory teams can help prioritize the most difficult coverage gaps.'
           ]
         },
         msp: {
-          service: 'in-person interpreting',
-          vendors: 'multiple in-person interpreting vendors',
-          mix: 'vendor mix',
+          service: 'nursing and allied workforce staffing',
+          vendors: 'nursing and allied staffing vendors',
+          mix: 'staffing vendor mix and workforce coverage',
           review: [
-            'A short review that maps current in-person interpreting vendors and request volume would show where a single platform could improve scheduling, fill-rate visibility, and invoicing.',
-            'Mapping today\'s vendors, request volume, and invoicing process side by side would show where one platform could simplify scheduling and reporting.'
+            'Mapping current staffing vendors, open requests, fill rates, and spend can reveal opportunities to simplify workforce management.',
+            'Reviewing vendor performance, time to fill, and spend together can show where a coordinated MSP model may improve visibility.'
           ]
         }
       };
 
       const solutionPersonaFocus = {
-        remote: {
-          ceo: 'access and quality across sites without added fixed overhead',
-          cfo: 'usage-based cost, predictability, and utilization',
-          coo: 'connection times, scheduling friction, and coverage by hour',
-          cno: 'bedside response time and unit workload',
-          chro: 'reducing ad hoc interpreting by bilingual staff',
-          cxo: 'wait time for language support and patient understanding',
-          cmo: 'accuracy in histories and consent',
-          supply: 'vendor coverage, utilization, and rates',
-          language: 'language and modality coverage, response times, and quality',
-          equity: 'consistent access across languages and sites'
+        travel: {
+          ceo: 'stable coverage, patient access, and responsible use of contract labor',
+          cfo: 'agency spend, contract duration, and cost per filled shift',
+          coo: 'open shifts, time to fill, and coverage across units',
+          cno: 'safe staffing levels, unit continuity, and nurse workload',
+          chro: 'vacancy pressure, retention, and a sustainable workforce mix',
+          cxo: 'reliable staffing that supports timely and consistent patient care',
+          cmo: 'care-team continuity and dependable clinical coverage',
+          supply: 'agency rates, vendor performance, and contract utilization',
+          language: 'nursing coverage, specialty availability, and time to fill',
+          equity: 'reliable staffing access across sites and patient populations'
         },
-        ipi: {
-          ceo: 'trust and quality in high-stakes encounters',
-          cfo: 'cost per encounter and avoidable cancellations',
-          coo: 'scheduling reliability and last-minute cancellations',
-          cno: 'discharge teaching and family meetings',
-          chro: 'support for staff in sensitive conversations',
-          cxo: 'dignity and understanding in sensitive visits',
-          cmo: 'accuracy in consent and complex clinical discussions',
-          supply: 'fill rates, rates, and cost per encounter',
-          language: 'in-person coverage, fill rates, and interpreter quality',
-          equity: 'reaching patients with the greatest communication needs'
+        perDiem: {
+          ceo: 'flexible coverage, patient access, and appropriate labor costs',
+          cfo: 'shift-level spend, utilization, and cost per filled shift',
+          coo: 'short-notice coverage, call-outs, and scheduling reliability',
+          cno: 'safe shift coverage, unit workload, and continuity of care',
+          chro: 'flexibility for teams without worsening burnout or retention',
+          cxo: 'fewer disruptions to care when staffing needs change quickly',
+          cmo: 'reliable care-team coverage and consistent clinical workflows',
+          supply: 'local vendor availability, fill rates, and rate consistency',
+          language: 'local nurse availability, time to fill, and shift coverage',
+          equity: 'consistent staffing coverage across units and communities'
         },
-        ai: {
-          ceo: 'extending access to written information with human oversight',
-          cfo: 'turnaround, per-document cost, and volume-based spend',
-          coo: 'intake and discharge document turnaround',
-          cno: 'timely discharge and education materials',
-          chro: 'moving routine translation off language-services staff',
-          cxo: 'clear written communication in a preferred language',
-          cmo: 'clinical accuracy and review of translated content',
-          supply: 'translation volume, cost visibility, and governance',
-          language: 'routine volume, linguist review, and quality control',
-          equity: 'how many patients receive materials in their language'
+        allied: {
+          ceo: 'access, service-line capacity, and dependable specialty coverage',
+          cfo: 'vacancy-related cost, time to fill, and staffing spend by specialty',
+          coo: 'coverage gaps, throughput, and coordination across departments',
+          cno: 'interdisciplinary coverage that supports nursing and patient flow',
+          chro: 'hard-to-fill roles, retention, and workforce capacity',
+          cxo: 'timely access to therapy, imaging, and other essential services',
+          cmo: 'clinical team capacity and continuity across specialties',
+          supply: 'specialty vendor coverage, fill rates, and rates',
+          language: 'allied specialty coverage, qualifications, and time to fill',
+          equity: 'equitable access to services across sites and populations'
         },
         msp: {
-          ceo: 'governance and performance reporting across interpreting vendors',
-          cfo: 'vendor spend, invoicing accuracy, and cost-to-serve',
-          coo: 'centralized scheduling, fill rates, and coordination effort',
-          cno: 'the time unit teams spend arranging interpreters',
-          chro: 'manual scheduling and vendor follow-up for coordinators',
-          cxo: 'consistent interpreter fulfilment across locations',
-          cmo: 'vendor quality and credentialing oversight',
-          supply: 'vendor consolidation, rate standardization, and SLA reporting',
-          language: 'fill rates, coverage, and vendor quality',
-          equity: 'utilization and fulfilment by language and site'
+          ceo: 'workforce visibility, vendor accountability, and consistent coverage',
+          cfo: 'vendor spend, rate consistency, and cost per filled shift',
+          coo: 'centralized requests, fill rates, and reduced coordination effort',
+          cno: 'less time coordinating coverage and more focus on patient care',
+          chro: 'workforce planning, vendor coordination, and retention',
+          cxo: 'reliable staffing coverage that supports a consistent care experience',
+          cmo: 'credentialing, clinical qualifications, and care-team continuity',
+          supply: 'vendor consolidation, rate controls, and performance reporting',
+          language: 'staffing fill rates, specialty coverage, and vendor quality',
+          equity: 'staffing availability and fill rates across sites and communities'
         }
       };
 
@@ -1505,86 +1505,86 @@
       }
 
       const solutionProfiles = {
-        remote: {
-          name: 'Remote Interpreting',
-          proof: 'Review current language-access demand, response times, and coverage gaps to see where on-demand video and phone support could help.',
-          topic: 'on-demand remote interpreting access',
-          voicemail: 'on-demand interpreter access',
+        travel: {
+          name: 'Travel Nursing',
+          proof: 'Review open shifts, vacancy trends, time to fill, and current agency use to identify where travel nurses may help stabilize coverage.',
+          topic: 'travel nursing coverage for open shifts',
+          voicemail: 'travel nursing coverage and open shifts',
           angles: {
-            ceo: 'Consistent, on-demand language access can support patient access and enterprise quality goals without adding fixed overhead.',
-            cfo: 'Remote interpreting can convert a variable, hard-to-forecast language-access cost into a more predictable, usage-based model.',
-            coo: 'Faster interpreter connection times can reduce visit delays and scheduling friction across service lines.',
-            cno: 'Nurses can reach a qualified interpreter quickly at the bedside, reducing time spent finding language support.',
-            chro: 'Reliable interpreter access can reduce the ad hoc burden on bilingual staff who are pulled away from their own roles.',
-            cxo: 'Timely interpreter access helps patients feel understood from the first interaction, supporting experience scores.',
-            cmo: 'Prompt, qualified interpretation supports accurate histories and consent, which are central to safe clinical care.',
-            supply: 'A consolidated remote interpreting model can simplify vendor coverage and make utilization easier to track.',
-            language: 'Wider language and modality coverage can help your team meet demand across more languages and hours.',
-            equity: 'Consistent access across languages and sites can help narrow gaps in how patients experience care.'
+            ceo: 'A targeted travel nursing strategy can protect access and quality while giving leaders better visibility into contract labor.',
+            cfo: 'Tracking agency rates, contract duration, and cost per filled shift can make travel nursing spend easier to manage.',
+            coo: 'A focused response to persistent vacancies can improve shift coverage and reduce last-minute scheduling pressure.',
+            cno: 'Qualified travel nurses can help stabilize unit coverage while permanent teams manage workload and care demands.',
+            chro: 'Travel coverage can address urgent vacancies while leaders work on the underlying drivers of retention.',
+            cxo: 'More dependable unit coverage can reduce care disruptions and support a more consistent patient experience.',
+            cmo: 'Consistent clinical qualifications and onboarding help travel nurses integrate safely into care teams.',
+            supply: 'Comparing agency rates, vendor fill rates, and contract terms can improve oversight of travel nurse sourcing.',
+            language: 'Coverage by nursing specialty, time to fill, and clinician qualifications can guide travel nurse deployment.',
+            equity: 'Monitoring staffing coverage across sites can help identify communities facing persistent capacity gaps.'
           }
         },
-        ipi: {
-          name: 'In-Person Interpreting',
-          proof: 'Identify the appointment types where in-person interpreting matters most, such as complex consent, behavioral health, or end-of-life conversations.',
-          topic: 'in-person interpreting for high-stakes encounters',
-          voicemail: 'in-person interpreting for complex encounters',
+        perDiem: {
+          name: 'Per Diem & Local Nursing',
+          proof: 'Review call-outs, unfilled shifts, shift-level demand, and local nurse availability to identify where flexible coverage may help.',
+          topic: 'per diem and local nursing coverage',
+          voicemail: 'per diem and local nursing coverage',
           angles: {
-            ceo: 'In-person interpreting for high-stakes encounters can support trust and quality in the moments that shape reputation.',
-            cfo: 'Targeting in-person support to the encounters that need it can help balance service quality against spend.',
-            coo: 'Reliable scheduling of on-site interpreters can reduce last-minute cancellations and rework for complex appointments.',
-            cno: 'On-site interpreters can support nuanced bedside conversations, from discharge teaching to family meetings.',
-            chro: 'Dependable on-site support can reduce strain on staff handling sensitive conversations without qualified help.',
-            cxo: 'A present, qualified interpreter can make sensitive visits feel more personal and respectful for patients and families.',
-            cmo: 'In-person interpretation can support accuracy in informed consent and complex clinical discussions.',
-            supply: 'A clear fulfilment model for on-site requests can improve visibility into fill rates and cost per encounter.',
-            language: 'Qualified on-site interpreters can extend your team\'s reach for encounters that need in-person presence.',
-            equity: 'In-person support can help ensure patients with the greatest communication needs are not left behind.'
+            ceo: 'Flexible local coverage can help keep services available while balancing responsiveness with labor cost.',
+            cfo: 'Monitoring rates, utilization, and cost per filled shift can show whether per diem coverage is being used effectively.',
+            coo: 'A dependable local pool can help teams respond to call-outs and short-notice scheduling gaps.',
+            cno: 'Per diem nurses can support safe shift coverage when census and staffing needs change quickly.',
+            chro: 'Flexible shifts can add capacity, while workforce feedback helps ensure the approach remains sustainable.',
+            cxo: 'Fewer staffing-related disruptions can help patients experience more consistent care.',
+            cmo: 'Clear qualifications and orientation help local per diem clinicians fit existing clinical workflows.',
+            supply: 'Comparing local vendor availability, fill rates, and rates can strengthen per diem sourcing decisions.',
+            language: 'Local availability, qualifications, and time to fill can help prioritize per diem nursing needs.',
+            equity: 'Tracking coverage by unit and location can reveal where staffing gaps affect patient access.'
           }
         },
-        ai: {
-          name: 'AI Translation',
-          proof: 'Start with a defined set of low-risk written materials, with human review where clinical accuracy matters, and compare turnaround time and quality.',
-          topic: 'AI-assisted translation of patient materials',
-          voicemail: 'AI-assisted translation with human oversight',
+        allied: {
+          name: 'Allied Health Staffing',
+          proof: 'Review vacancies, time to fill, and service demand by specialty to prioritize the allied roles most affecting access and throughput.',
+          topic: 'allied health staffing across key specialties',
+          voicemail: 'allied health coverage across key specialties',
           angles: {
-            ceo: 'AI-assisted translation can help extend language access across the enterprise while keeping appropriate human oversight.',
-            cfo: 'Faster translation turnaround can reduce per-document effort, with spend that scales to volume.',
-            coo: 'Shorter turnaround on patient-facing documents can remove a recurring bottleneck in discharge and intake workflows.',
-            cno: 'Translated discharge and education materials available sooner can support clearer instructions at transition points.',
-            chro: 'Automating routine translation can free language-services staff to focus on higher-value work.',
-            cxo: 'Patient communications in a preferred language, delivered faster, can improve clarity across the journey.',
-            cmo: 'Clinical content can be translated faster with clinician or linguist review, keeping accuracy and safety in view.',
-            supply: 'A governed translation workflow can consolidate scattered requests and make volume and cost easier to see.',
-            language: 'AI translation can handle routine volume so linguists concentrate on review, quality, and complex content.',
-            equity: 'Faster translation of patient materials can help more patients receive information in a language they understand.'
+            ceo: 'Targeted allied staffing can support service-line capacity and patient access while improving visibility into workforce needs.',
+            cfo: 'Vacancy trends, time to fill, and cost by specialty can help leaders focus allied staffing spend where it matters most.',
+            coo: 'Filling critical allied roles can support throughput across imaging, therapy, laboratory, and respiratory services.',
+            cno: 'Reliable allied coverage can strengthen interdisciplinary coordination and help nursing teams maintain patient flow.',
+            chro: 'A clear view of hard-to-fill allied roles can inform recruitment, retention, and workforce planning.',
+            cxo: 'More dependable therapy and diagnostic coverage can help patients access services without avoidable delays.',
+            cmo: 'Qualified allied clinicians and continuity across specialties support coordinated, high-quality care.',
+            supply: 'Specialty coverage, vendor performance, and fill rates can improve oversight of allied staffing partners.',
+            language: 'Demand and time to fill by specialty can guide where allied health staffing support is most needed.',
+            equity: 'Comparing specialty coverage across locations can help identify uneven access to essential services.'
           }
         },
         msp: {
-          name: 'IPI MSP Management Platform',
-          proof: 'Map current in-person interpreting vendors and request volume to see where a single platform could improve scheduling, fill-rate visibility, and invoicing.',
-          topic: 'managing in-person interpreting vendors through one platform',
-          voicemail: 'managing in-person interpreting vendors through a single platform',
+          name: 'Workforce Staffing Management (MSP)',
+          proof: 'Map staffing vendors, open requests, fill rates, and spend to assess whether coordinated workforce management could improve visibility and performance.',
+          topic: 'coordinating nursing and allied staffing vendors',
+          voicemail: 'coordinating nursing and allied staffing vendors',
           angles: {
-            ceo: 'A single management platform can bring in-person interpreting under clearer governance and performance reporting.',
-            cfo: 'Consolidating vendors and invoicing can improve spend visibility and support more predictable interpreting costs.',
-            coo: 'Centralized scheduling and fill-rate tracking can reduce coordination effort across sites and departments.',
-            cno: 'Less time spent arranging interpreters means unit teams can focus on patient care.',
-            chro: 'Reducing manual scheduling and vendor follow-up can lighten administrative load on coordinators and managers.',
-            cxo: 'More dependable interpreter fulfilment can support a more consistent patient experience across locations.',
-            cmo: 'Standardized vendor quality and credentialing oversight can support consistent clinical communication.',
-            supply: 'Vendor consolidation, rate standardization, and SLA reporting are central to how this platform is evaluated.',
-            language: 'One view of requests, vendors, and fill rates can make language-services performance easier to manage.',
-            equity: 'Utilization and fulfilment data by language and site can show where access gaps persist.'
+            ceo: 'Coordinated staffing management can give leaders clearer oversight of workforce coverage and vendor performance.',
+            cfo: 'Consolidated rate and spend reporting can support more consistent staffing costs across vendors.',
+            coo: 'Centralized requests and fill-rate tracking can reduce manual coordination across sites and departments.',
+            cno: 'Simpler staffing coordination can give unit leaders more time to focus on care delivery.',
+            chro: 'Consistent vendor workflows can reduce administrative follow-up and improve workforce planning.',
+            cxo: 'Better visibility into staffing requests and fulfillment can support more consistent care across locations.',
+            cmo: 'Standardized credentialing and performance oversight can help ensure clinicians meet role requirements.',
+            supply: 'Vendor consolidation, rate consistency, and service-level reporting are useful measures for an MSP model.',
+            language: 'One view of staffing requests, vendors, and fill rates can improve workforce oversight.',
+            equity: 'Staffing utilization and fulfillment by site can show where capacity gaps persist.'
           }
         }
       };
 
       // Solution-persona fit used by the Message Scorecard: 0 (weak) to 3 (strong).
       const solutionPersonaFit = {
-        remote: { ceo: 2, cfo: 2, coo: 3, cno: 3, chro: 1, cxo: 3, cmo: 2, supply: 2, language: 3, equity: 3 },
-        ipi: { ceo: 1, cfo: 1, coo: 2, cno: 3, chro: 1, cxo: 3, cmo: 3, supply: 1, language: 3, equity: 3 },
-        ai: { ceo: 2, cfo: 3, coo: 3, cno: 1, chro: 1, cxo: 2, cmo: 1, supply: 2, language: 3, equity: 3 },
-        msp: { ceo: 2, cfo: 3, coo: 3, cno: 1, chro: 2, cxo: 1, cmo: 1, supply: 3, language: 2, equity: 2 }
+        travel: { ceo: 2, cfo: 2, coo: 3, cno: 3, chro: 2, cxo: 2, cmo: 2, supply: 2, language: 2, equity: 2 },
+        perDiem: { ceo: 2, cfo: 3, coo: 3, cno: 3, chro: 2, cxo: 2, cmo: 2, supply: 2, language: 2, equity: 2 },
+        allied: { ceo: 2, cfo: 2, coo: 3, cno: 3, chro: 2, cxo: 3, cmo: 3, supply: 2, language: 2, equity: 3 },
+        msp: { ceo: 2, cfo: 3, coo: 3, cno: 2, chro: 3, cxo: 2, cmo: 2, supply: 3, language: 2, equity: 2 }
       };
 
       function getSolutionFit(solutionKey, role) {
@@ -1614,10 +1614,10 @@
           equity: { keywords: ['equity', 'disparit', 'access', 'community', 'outcomes', 'language', 'populations'] }
         },
         solutions: {
-          remote: { keywords: ['remote', 'on-demand', 'video', 'phone', 'response time', 'coverage'] },
-          ipi: { keywords: ['in-person', 'on site', 'on-site', 'consent', 'encounter', 'fill rate'] },
-          ai: { keywords: ['translation', 'turnaround', 'written', 'human review', 'materials'], weights: { overclaim: 12 } },
-          msp: { keywords: ['vendor', 'platform', 'invoic', 'fill rate', 'scheduling', 'in-person'], weights: { specificity: 16 } }
+          travel: { keywords: ['travel nursing', 'agency', 'contract labor', 'open shifts', 'time to fill', 'coverage'] },
+          perDiem: { keywords: ['per diem', 'local nursing', 'call-outs', 'shift coverage', 'fill rate'] },
+          allied: { keywords: ['allied health', 'specialty', 'therapy', 'imaging', 'laboratory', 'throughput'] },
+          msp: { keywords: ['vendor', 'msp', 'workforce management', 'fill rate', 'staffing requests', 'scheduling'], weights: { specificity: 16 } }
         },
         anchors: /\b(fill[- ]rates?|invoic\w*|vendors?|spend|cost[- ]to[- ]serve|savings?|turnaround|response times?|coverage|scheduling|throughput|cancellations?|consent|access|utilization|retention|quality|accuracy|sla|workload|visibility)\b/gi,
         jargon: /\b(leverage|synerg\w*|paradigm|holistic|ecosystem|robust|seamless\w*|best[- ]of[- ]breed|end[- ]to[- ]end|scalable|turnkey|move the needle|low[- ]hanging fruit|bandwidth)\b/gi,
